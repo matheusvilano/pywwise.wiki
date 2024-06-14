@@ -1,4 +1,9 @@
-# Current Official Setup
+# Current Development Specs
+
+## Hardware
+No specialized hardware is required.
+
+## Software
 * [Windows 11 (latest)](https://www.microsoft.com/software-download/windows11)
 * [PyCharm Community (latest)](https://www.jetbrains.com/pycharm/download)
 * [Python 3 (latest)](https://www.microsoft.com/store/productId/9NCVDN91XZQP?ocid=pdpshare)
