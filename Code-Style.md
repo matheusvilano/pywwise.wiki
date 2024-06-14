@@ -32,5 +32,5 @@ Recommended when:
 Important notes:
 * Prefer the `|` notation over `Union`.
 
-## Documentation
+# Documentation
 **All** non-local declarations/definitions must be documented using Python [docstrings](https://peps.python.org/pep-0257/#what-is-a-docstring), even if there is not much to say (e.g. `class Vector3: \ """A 3-dimensional vector (x, y, z)."""`). The only allowed docstring format is [`reStructuredText`](https://docutils.sourceforge.io/rst.html).
