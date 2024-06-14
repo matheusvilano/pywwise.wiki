@@ -1,4 +1,4 @@
-PyWwise is an intuitive, fully-documented, [Pythonic](https://peps.python.org/pep-0020/) wrapper around the Wwise Authoring Application Programming Interface. It make uses of the [`waapi-client`](https://pypi.org/project/waapi-client/) package (provided by [Audiokinetic](https://www.audiokinetic.com/) to interface with Wwise. The goal of this open source project is to empower technical designers, programmers, software engineers, and virtually anyone who is interested in Python scripting for Wwise.
+PyWwise is an intuitive, fully-documented, [Pythonic](https://peps.python.org/pep-0020/) wrapper around the Wwise Authoring Application Programming Interface. It make uses of the [`waapi-client`](https://pypi.org/project/waapi-client/) package (provided by [Audiokinetic](https://www.audiokinetic.com/)) to interface with Wwise. The goal of this open source project is to empower technical designers, programmers, software engineers, and virtually anyone who is interested in Python scripting for Wwise.
 
 For comparison, let's take a look at some example code written with `waapi-client` vs `pywwise`. The script is using WAAPI to generated a test tone.
 
