@@ -1,8 +1,6 @@
-# The Project
-PyWwise is an intuitive, fully-documented, Pythonic wrapper around the Wwise Authoring Application Programming Interface. It make uses of the [`waapi-client`](https://pypi.org/project/waapi-client/) package (provided by [Audiokinetic](https://www.audiokinetic.com/) to interface with Wwise. The goal of this open source project is to empower technical designers, programmers, software engineers, and virtually anyone who is interested in scripting for Wwise.
+PyWwise is an intuitive, fully-documented, Pythonic wrapper around the Wwise Authoring Application Programming Interface. It make uses of the [`waapi-client`](https://pypi.org/project/waapi-client/) package (provided by [Audiokinetic](https://www.audiokinetic.com/) to interface with Wwise. The goal of this open source project is to empower technical designers, programmers, software engineers, and virtually anyone who is interested in Python scripting for Wwise.
 
-## An Example: Test Tones
-First, let's take a look at some example code written with just `waapi-client`. The script is using WAAPI to generated a test tone. Many of the arguments in the `args` dictionary have constraints (e.g. a range or a set of valid values), which have to be manually checked (usually by visiting the [WAAPI Reference](https://www.audiokinetic.com/en/library/edge/?source=SDK&id=waapi_index.html)) and handled. Also, notice that the code is not very Pythonic due to the names of the keys in the dictionaries.
+Let's take a look at some example code written with just `waapi-client`. The script is using WAAPI to generated a test tone. Many of the arguments in the `args` dictionary have constraints (e.g. a range or a set of valid values), which have to be manually checked (usually by visiting the [WAAPI Reference](https://www.audiokinetic.com/en/library/edge/?source=SDK&id=waapi_index.html)) and handled. Also, notice that the code is not very Pythonic due to the names of the keys in the dictionaries.
 ```python
 from waapi import WaapiClient
 from pathlib import Path
