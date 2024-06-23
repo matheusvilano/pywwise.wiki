@@ -19,6 +19,6 @@ To connect to an instance of Wwise (Authoring or Console), a factory function is
 
 # Common PyWwise Imports
 * `pywwise` (so `pywwise.new` is in scope)
-* `pywwise.types` (all the primitive-like types are defined there)
+* `pywwise.types` (all the primitive-like types are defined there, alongside aliases to common built-in types)
 * `pywwise.enums` (tons of useful enumerations)
 * `pywwise.structs` (tons of useful dataclasses)
