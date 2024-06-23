@@ -20,3 +20,5 @@ No specialized hardware is required.
 ## Recommended Plugins
 * [VSCode Keymap](https://plugins.jetbrains.com/plugin/12062-vscode-keymap)
 * [Material Theme UI Lite](https://plugins.jetbrains.com/plugin/12124-material-theme-ui-lite)
+* [CamelCase](https://plugins.jetbrains.com/plugin/7160-camelcase)
+* [JetBrains AI Assistant](https://plugins.jetbrains.com/plugin/22282-jetbrains-ai-assistant)
