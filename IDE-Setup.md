@@ -11,7 +11,7 @@ No specialized hardware is required.
 # PyCharm Project Setup
 
 ## Interpreter
-It is mandatory that you use a Virtual Environment for this project. Follow these steps in PyCharm:
+**It is mandatory that you use a Virtual Environment as the interpreter for this project**. Follow these steps in PyCharm:
 1) Navigate to [`File | Settings | Project: PyWwise | Python Interpreter`](jetbrains://Python/settings?name=Project%3A+PyWwise--Python+Interpreter).
 2) Click the `Add interpreter ↓` link beside the `Python Interpreter` dropdown menu.
 3) Select the option `Add Local Interpreter...`.
@@ -20,19 +20,29 @@ It is mandatory that you use a Virtual Environment for this project. Follow thes
 6) Make sure `Location` points to a folder called `venv` that exists in the root folder of your cloned PyWwise project (e.g. `W:/MatheusVilano/PyWwise/venv`).
 7) If the `Base Interpreter` is not already selected, click the dropdown menu and select the latest version of Python 3.
 8) Make sure `Inherit global site-packages` is unticked (set to `false`).
-9) Hit the `OK` button at the bottom-right corner of the same `Add Python Interpreter` window.
-10) [Install dependencies](https://github.com/matheusvilano/PyWwise/wiki/IDE-Setup#dependencies).
+9) Hit the `OK` button at the bottom-right corner to confirm your settings and close the `Add Python Interpreter` window.
 
-## Dependencies
+**The interpreter name must be "Python 3 (PyWwise)"**; otherwise, you will see unintended changes in your repo. To ensure the interpreter name is correct, follow these steps:
+1) Back in the `Add Python Interpreter` window, click the `Python Interpreter` dropdown menu (which should now display your new Virtual Environment as the interpreter).
+2) In the dropdown menu, select `Show All...`.
+3) A window called `Python Interpreters` will show up; right-click your new interpreter and select the `Rename` option.
+4) Make sure your interpreter is called **"Python 3 (PyWwise)"** (no double-quotes).
+5) Hit the `OK` button at the bottom-right corner to confirm your changes and close the `Python Interpreters` window.
+
+Finally, **you must install all [dependencies](https://github.com/matheusvilano/PyWwise/wiki/IDE-Setup#dependencies) in order for PyWwise modules to function correctly**. To install dependencies, follow these steps:
+1) Back in the `Add Python Interpreter` window, click the `+` button to open the `Available Packages` window.
+2) For each dependency, find it with using the search bar, select it, then click `Install Package`.
+3) Hit `Close` once all dependencies are installed to close the `Available Packages` window.
+4) Hit `Apply` then `OK` to confirm your changes and close the `Settings` window.
+
+### Dependencies
+PyWwise relies on some modules which are not built into Python 3; you must install all dependencies into your Virtual Environment:
 * [`waapi-client`](https://pypi.org/project/waapi-client/) (latest)
 
-## Required Settings
-* [`File | Settings | Project: PyWwise | Python Interpreter`](jetbrains://Python/settings?name=Project%3A+PyWwise--Python+Interpreter)
-
 ## Code Style Settings
-Navigate to [`File | Settings | Editor | Code Style | Python`](jetbrains://Python/settings?name=Editor--Code+Style--Python)
-** `Settings/Editor/Code Style/Python/Tabs and Indents/Use tab character`: `true`
-** `Settings/Editor/Code Style/Python/Tabs and Indents/Use tab character/Smart tabs`: `true`
+Navigate to [`File | Settings | Editor | Code Style | Python`](jetbrains://Python/settings?name=Editor--Code+Style--Python) and make sure the following settings are correct:
+* `Tabs and Indents/Use tab character`: `true`
+* `Tabs and Indents/Use tab character/Smart tabs`: `true`
 
 ## Recommended Plugins
 * [VSCode Keymap](https://plugins.jetbrains.com/plugin/12062-vscode-keymap)
