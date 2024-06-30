@@ -18,8 +18,8 @@ Note: developing PyWwise on macOS or Linux is possible, but not recommended.
 ### Dependencies
 PyWwise relies on some modules which are not built into Python 3; you must install all dependencies (3rd-party packages) into your Virtual Environment. There are a few ways to go about installing dependencies; it is recommended that you pick one of these methods:
 * [`requirements.txt`](https://www.jetbrains.com/help/pycharm/managing-dependencies.html#apply_dependencies) **(recommended)**
-* [`pyproject.toml`](https://www.jetbrains.com/help/pycharm/pyproject-toml-support.html#install-missing-packages)
-* [`Pipfile.lock`](https://www.jetbrains.com/help/pycharm/using-pipfile.html#pipenv-requirements)
+* [`pyproject.toml`](https://www.jetbrains.com/help/pycharm/pyproject-toml-support.html#install-missing-packages) (requires [Poetry](https://pypi.org/project/poetry/))
+* [`Pipfile.lock`](https://www.jetbrains.com/help/pycharm/using-pipfile.html#pipenv-requirements) (requires [Pipenv](https://pypi.org/project/pipenv/))
 
 ## Code Style Settings
 Code Style settings are project-specific and shared via Git and **must be used by all collaborators** - they should be automatically active once you open the PyWwise project with PyCharm. If you would like to double-check, open your **Settings** and navigate to [`File | Settings | Editor | Code Style | Python`](jetbrains://Python/settings?name=Editor--Code+Style--Python); the property **Scheme** should say **"Project"**. Important note: changes to Code Style settings are not usually allowed - so if you see any while staging your changes, discard them.
