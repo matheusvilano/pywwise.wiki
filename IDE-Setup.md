@@ -38,11 +38,10 @@ Finally, **you must install all [dependencies](https://github.com/matheusvilano/
 ### Dependencies
 PyWwise relies on some modules which are not built into Python 3; you must install all dependencies into your Virtual Environment:
 * [`waapi-client`](https://pypi.org/project/waapi-client/) (latest)
+* [`simplevent`](https://pypi.org/project/simplevent/) (latest)
 
 ## Code Style Settings
-Navigate to [`File | Settings | Editor | Code Style | Python`](jetbrains://Python/settings?name=Editor--Code+Style--Python) and make sure the following settings are correct:
-* `Tabs and Indents/Use tab character`: `true`
-* `Tabs and Indents/Use tab character/Smart tabs`: `true`
+Code Style settings are project-specific and shared via Git and **must be used by all collaborators** - they should be automatically active once you open the PyWwise project with PyCharm. If you would like to double-check, open your **Settings** and navigate to [`File | Settings | Editor | Code Style | Python`](jetbrains://Python/settings?name=Editor--Code+Style--Python); the property **Scheme** should say **"Project"**. Important note: changes to Code Style settings are not usually allowed - so if you see any while staging your changes, discard them.
 
 ## Recommended Plugins
 * [VSCode Keymap](https://plugins.jetbrains.com/plugin/12062-vscode-keymap)
