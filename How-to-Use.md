@@ -27,3 +27,27 @@ with new_waapi_connection() as ak:
 
 # Exiting the `with` block will prompt the connection to end automatically.
 ```
+# Calling WAAPI Functions
+With an active `WwiseConnection` stored in a variable called `ak`, all you have left to do is explore! **All** functions are fully documented: behaviour, parameters, return values, exceptions, etc. The simplest possible example is pinging Wwise:
+```python
+from pywwise import new_waapi_connection
+ak: WwiseConnection = new_waapi_connection()
+ak.wwise.core.ping()  # Returns `True` if Wwise is connected *and* available (no dialog boxes).
+```
+And here is a more complex example that uses the Wwise Authoring Query Language to fetch Wwise objects with spaces (` `) in their names and then rename the objects as to remove those spaces:
+```python
+from pywwise import new_waapi_connection
+
+ak: WwiseConnection = new_waapi_connection()
+
+waql_query = f'$ where Name : " "'
+
+# The function `get` returns a `tuple` containing `WwiseObjectInfo` instances.
+for wwise_object_info in ak.wwise.core.object.get(waql_query):
+
+    if " " not in wwise_object_info.name
+        continue  # No spaces found!
+
+    name_fixed = wwise_object_info.name.replace(" ", "")  # Remove any spaces.
+    ak.wwise.core.object.set_name(wwise_object_info.guid, name_fixed)
+```
