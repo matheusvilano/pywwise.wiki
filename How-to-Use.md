@@ -35,7 +35,7 @@ with new_waapi_connection() as ak:
 # Exiting the `with` block will prompt the connection to end automatically.
 ```
 
-# WAAPI: Calls and Subscriptions
+# Basics of WAAPI
 
 ## Calling WAAPI Functionns
 
@@ -43,8 +43,13 @@ With an active `WwiseConnection` stored in a variable called `ak`, all you have 
 
 ```python
 from pywwise import new_waapi_connection
+
 ak: WwiseConnection = new_waapi_connection()
-ak.wwise.core.ping()  # Returns `True` if Wwise is connected *and* available (no dialog boxes).
+
+is_success = ak.wwise.core.ping()  # Returns `True` if Wwise is connected *and* available (no dialog boxes).
+print(f"Wwise Available: {is_success}")
+
+ak.disconnect()
 ```
 
 And here is a more complex example that uses the Wwise Authoring Query Language to fetch Wwise objects with spaces (` `) in their names and then rename the objects as to remove those spaces:
@@ -64,6 +69,29 @@ for wwise_object_info in ak.wwise.core.object.get(waql_query):
 
     name_fixed = wwise_object_info.name.replace(" ", "")  # Remove any spaces.
     ak.wwise.core.object.set_name(wwise_object_info.guid, name_fixed)
+
+ak.disconnect()
+```
+
+Now, here is another example where a Wwise Event called "Begin_Ambience` is forced to stop all of its playback.
+
+```python
+from pywwise import new_waapi_connection, Name, EActionOnEventType, EFadeCurve
+
+ak: WwiseConnection = new_waapi_connection()
+
+# For the purposes of learning, let's break the arguments down
+event = Name("Begin_Ambience")  # `Name` is a `str`-like type with some added behind-the-scenes features
+action = EActionOnEventType.STOP  # We want to force the event to stop.
+obj = GameObjectID  # `GameObjectID` is an `int`-like type with added features behind the scenes!
+fade = EFadeCurve.LOG1  # The default fade would be `LINEAR`, but let's override it.
+
+has_succeeeded = ak.soundengine.execute_action_on_event(event, action, obj, fade)  # Returns `True` if the event stopped.
+
+if not has_succeeded:
+    print(f"ERROR: Failed to stop Wwise Event.")
+
+ak.disconnect()
 ```
 
 ## Subscribing to WAAPI Topics
@@ -88,4 +116,72 @@ ak.wwise.core.ui.selection_changed += display_info
 ak.wwise.core.ui.selection_changed -= display_info
 
 # No more printing!
+# ...
+# ...
+
+ak.disconnect()
+```
+
+# Working with Wwise Objects
+
+## Cached Data
+
+You will notice that many WAAPI-powered PyWwise functions and events return instances of type `WwiseObjectInfo`. This type is a `dataclass` that contains a few cached values:
+- the object's `GUID` (Globally-Unique Identifier)
+- the object's type, represented as an `EObjectType`.
+- the object's `Name` (which may or may not be unique, depending on the type).
+- the object's `ProjectPath`.
+- a `dict` containing other requested information, which can be accessed by providing `str` or `EReturnOptions` values for keys.
+
+Here is an example using a WAQL query to fetch the master audio `Bus` object **and its user _Notes_**.
+
+```python
+from pywwise import new_waapi_connection, Name, EReturnOptions
+
+ak: WwiseConnection = new_waapi_connection()
+
+# Run a query to fetch the default master bus, ensuring a single result with `take 1`.
+waql_query = f'$ from type Bus where Name = "Master" take 1'
+master_bus_info = ak.wwise.core.object.get(waql_query, EReturnOptions.NOTES)
+
+if not master_bus_info:  # Empty!
+    print("ERROR: Master bus object not found.")
+
+master_bus_info = master_bus_info[0]  # Convert from tuple[WwiseObjectInfo] to just `WwiseObjectInfo`.
+
+print(f"Master Bus | GUID: {master_bus_info.guid} | Notes: {master_bus_info.other[EReturnOptions.NOTES]}")
+
+ak.disconnect()
+```
+
+It is important to keep in mind that **if something about this object changes in Wwise, the information contained in its `WwiseObjectInfo` will NOT be updated**! If that is the behaviour you are looking for, you should be using `WwiseObject` instead.
+
+## Queried Data
+
+Assuming you have a `WwiseObjectInfo` object, it is quite easy to convert it to a `WwiseObject`. You can use `pywwise.new_object_connection`, which is essentially a **factory function for `WwiseObject` instances**. This function will **automatically detect the type of object you are passing to it**, and will use a matching `WwiseObject` **subclass** for the new instance. Example: if the provided `WwiseObjectInfo` has `EObjectType.SOUND` for its `type` value, a `WwiseObject` of type `Sound` will be created.
+
+This might seem pointless at first, but the magic is what comes next: **PyWwise offers getters and setters for all `WwiseObject` subclasses**. This example updates some positioning information on a `Sound` object:
+
+```python
+from pywwise import new_waapi_connection, new_object_connection
+
+ak: WwiseConnection = new_waapi_connection()
+
+waql_query = f'$ from type Sound where Name = "Ambience_Background_Forest" take 1'
+amb_info = ak.wwise.core.object.get(waql_query)
+
+if not amb_info:  # Empty!
+    print("ERROR: Sound object not found.")
+
+amb_info = amb_info[0]  # Convert from tuple[WwiseObjectInfo] to just `WwiseObjectInfo`.
+amb_obj = new_object_connection(amb_info, ak)  # It needs both the `WwiseObjectInfo` and the `WwiseConnection`!
+
+print(f"LOG: 3D positioning is currently set to {amb_info.position_3d}")  # `E3DPosition.EMITTER`, by default.
+
+amb_obj.override_positioning = True
+amb_obj.position_3d = E3DPosition.LISTENER_WITH_AUTOMATION
+
+print(f"LOG: 3D positioning is now set to {amb_info.position_3d}")  # Updated to `E3DPosition.LISTENER_WITH_AUTOMATION`.
+
+ak.disconnect()
 ```
