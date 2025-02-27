@@ -181,7 +181,7 @@ print(f"LOG: 3D positioning is currently set to {amb_info.position_3d}")  # `E3D
 amb_obj.override_positioning = True
 amb_obj.position_3d = E3DPosition.LISTENER_WITH_AUTOMATION
 
-print(f"LOG: 3D positioning is now set to {amb_info.position_3d}")  # Updated to `E3DPosition.LISTENER_WITH_AUTOMATION`.
+print(f"LOG: 3D positioning is now set to {amb_info.position_3d}")  # Now `E3DPosition.LISTENER_WITH_AUTOMATION`.
 
 ak.disconnect()
 ```
