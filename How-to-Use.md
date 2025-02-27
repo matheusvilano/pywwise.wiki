@@ -1,0 +1,28 @@
+# Connecting to Wwise
+To initialize a connection to Wwise (Authoring or Console), call `new_waapi_connection` and store its return value (which is an instance of `WwiseConnection`). To enhance readability, **name that variable `ak`** (or `_ak`, if protected). That will ensure that your WAAPI functions and events (topics) mirror those listed in the [official Audiokinetic documentation](https://www.audiokinetic.com/en/library/edge/?source=Help&id=welcome_to_wwise). The only exception to this rule should be **in case you have multiple connections at a time**, in which case it might make sense to have other variable names.
+```python
+from pywwise import new_waapi_connection
+ak: WwiseConnection = new_waapi_connection()  # This is a "factory function" for `WwiseConnection` objects
+```
+Although possible to bypass `new_waapi_connection` and instantiate a `WwiseConnection` directly, it is not recommended to do that, as future versions of PyWwise **might** modify that class. Using `new_waapi_connection` ensures that you will always get a valid connection object.
+
+## Customizing a Connection
+`new_waapi_connection` has tons of parameters to help you define your connection. Its main additional capabilities are:
+- non-local connections (e.g. connecting to a coworker's instance of Wwise over LAN or WAN).
+- defining a connection as a debug and/or console connection.
+- specifying a **watchlist** (which defines what objects should trigger the event `ak.wwise.core.object.property_changed`).
+
+## Ending a Connection
+A `WwiseConnection` can be ended either **manually** or **automatically** (using a `with` context).
+```python
+from pywwise import new_waapi_connection
+
+ak: WwiseConnection = new_waapi_connection()
+# Some code here...
+ak.disconnect()  # Manual disconnection.
+
+with new_waapi_connection() as ak:
+    pass  # Placeholder; you would have some code here.
+
+# Exiting the `with` block will prompt the connection to end automatically.
+```
