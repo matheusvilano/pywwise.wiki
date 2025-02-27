@@ -86,7 +86,7 @@ action = EActionOnEventType.STOP  # We want to force the event to stop.
 obj = GameObjectID  # `GameObjectID` is an `int`-like type with added features behind the scenes!
 fade = EFadeCurve.LOG1  # The default fade would be `LINEAR`, but let's override it.
 
-has_succeeeded = ak.soundengine.execute_action_on_event(event, action, obj, fade)  # Returns `True` if the event stopped.
+has_succeeeded = ak.soundengine.execute_action_on_event(event, action, obj, fade)  # `True` if the event stopped.
 
 if not has_succeeded:
     print(f"ERROR: Failed to stop Wwise Event.")
