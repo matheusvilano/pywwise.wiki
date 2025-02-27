@@ -1,4 +1,5 @@
-# Connecting to Wwise
+# Wwise Connections
+## How to Connect
 To initialize a connection to Wwise (Authoring or Console), call `new_waapi_connection` and store its return value (which is an instance of `WwiseConnection`). To enhance readability, **name that variable `ak`** (or `_ak`, if protected). That will ensure that your WAAPI functions and events (topics) mirror those listed in the [official Audiokinetic documentation](https://www.audiokinetic.com/en/library/edge/?source=Help&id=welcome_to_wwise). The only exception to this rule should be **in case you have multiple connections at a time**, in which case it might make sense to have other variable names.
 ```python
 from pywwise import new_waapi_connection
