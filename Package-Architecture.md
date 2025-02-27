@@ -1,24 +1,11 @@
 # Overall Structure
-The PyWwise package is loosely based on the [WAAPI](https://www.audiokinetic.com/en/library/2023.1.4_8496/?source=SDK&id=waapi_index.html) namespaces.
-* `pywwise`
-    * `ak`
-        * `soundengine`
-            * ...
-        * `wwise`
-            * ...
-        * `ak.py`
-    * `__init__.py`
-    * `enums.py`
-    * `structs.py`
-    * `types.py`
+Inside the root `pywwise` package, you will find essential modules (used across the entire project) and subpackages. The most important subpackage is `ak`, which aims to mirror the [WAAPI](https://www.audiokinetic.com/en/library/2023.1.4_8496/?source=SDK&id=waapi_index.html) namespaces
 
-# Usage Summary
-The module `ak` (file) defines the class `Ak`, which encapsulates instances of all other classes inside the subpackage `ak` (folder). Although encapsulation is not the best solution, it was necessary so all names/identifiers remained Pythonic while also following the WAAPI URI names.
+# The Framework
+The `__init__` module in the `pywwise` package provides factory functions (e.g. for initializing connections) and debug/utility functions (e.g. for logging messages). Additionally, **it imports all outward-facing types, functions, etc**, so PyWwise users can easily import from PyWwise modules without deep nested paths. Examples:
+- `from pywwise.enums import EObjectType` becomes `from pywwise import EObjectType`
+- `from pywwise.waapi.ak.ak import WwiseConnection` becomes `from pywwise import WwiseConnection`. 
+- `from pywwise.objects.sound import Sound` becomes `from pywwise import Sound`.
 
-To connect to an instance of Wwise (Authoring or Console), a factory function is provided: `pywwise.new` (which is defined inside `__init__.py`. This function returns an instance of `Ak` connected to an instance of Wwise (the default IP is `127.0.0.1`), which ideally be stored in a variable (which is usually called `ak`).
+This is true for **any** other commonly used types, functions, etc. Of course, nothing prevents users from using the long imports, but PyWwise highly values versatility and intuition. That being said, whenever you are adding a new module, **you must consider what to expose to users directly via `pywwise` (using its `__init__` module).
 
-# Common PyWwise Imports
-* `pywwise` (so `pywwise.new` is in scope)
-* `pywwise.types` (all the primitive-like types are defined there, alongside aliases to common built-in types)
-* `pywwise.enums` (tons of useful enumerations)
-* `pywwise.structs` (tons of useful dataclasses)
