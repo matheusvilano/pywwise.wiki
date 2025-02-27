@@ -160,7 +160,7 @@ It is important to keep in mind that **if something about this object changes in
 
 Assuming you have a `WwiseObjectInfo` object, it is quite easy to convert it to a `WwiseObject`. You can use `pywwise.new_object_connection`, which is essentially a **factory function for `WwiseObject` instances**. This function will **automatically detect the type of object you are passing to it**, and will use a matching `WwiseObject` **subclass** for the new instance. Example: if the provided `WwiseObjectInfo` has `EObjectType.SOUND` for its `type` value, a `WwiseObject` of type `Sound` will be created.
 
-This might seem pointless at first, but the magic is what comes next: **PyWwise offers getters and setters for all `WwiseObject` subclasses**. This example updates some positioning information on a `Sound` object:
+This might seem pointless at first, but the magic is what comes next: **PyWwise offers getters and setters for all `WwiseObject` subclasses**. The data is **queried** instead of **cached**, ensuring that a `WwiseObject` instance is always in sync with Wwise. Here is example involving updating 3D positioning information on a `Sound` object:
 
 ```python
 from pywwise import new_waapi_connection, new_object_connection
@@ -185,3 +185,5 @@ print(f"LOG: 3D positioning is now set to {amb_info.position_3d}")  # Updated to
 
 ak.disconnect()
 ```
+
+Remember: if you call `ak.disconnect`, your `WwiseObject` instances will NOT be able to get or set any data.
