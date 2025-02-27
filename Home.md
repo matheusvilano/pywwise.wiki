@@ -29,14 +29,12 @@ Many of the arguments in the `args` dictionary have constraints (e.g. a range or
 
 B: **`pywwise`**
 ```python
-import pywwise
-from pywwise.enums import EBitDepth, ESampleRate, ESpeakerBitMask, EWaveform
-from pathlib import Path
+from pywwise import EBitDepth, ESampleRate, ESpeakerBitMask, EWaveform, SystemPath
 
-ak = pywwise.new()
+ak = pywwise.new_waapi_connection()
 
 # All constraints are enforced and handled automatically by PyWwise.
-path = Path("C:/Users/leozin/Text_SineWave.wav")
+path = SystemPath("C:/Users/leozin/Text_SineWave.wav")
 bit_depth = EBitDepth.FLOAT_32
 sample_rate = ESampleRate.SR_192000
 channel_config = ESpeakerBitMask.SEVEN_ONE_FOUR
