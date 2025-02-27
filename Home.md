@@ -9,7 +9,7 @@ from pathlib import Path
 
 client = WaapiClient()
 
-path = Path("C:/Users/leozin/Text_SineWave.wav")
+path = Path("C:/Users/leozin/Test_SineWave.wav")
 
 # Many of these args have constraints (e.g. a range or a set of valid values).
 args = {"path": str(path), 
@@ -34,7 +34,7 @@ from pywwise import EBitDepth, ESampleRate, ESpeakerBitMask, EWaveform, SystemPa
 ak = pywwise.new_waapi_connection()
 
 # All constraints are enforced and handled automatically by PyWwise.
-path = SystemPath("C:/Users/leozin/Text_SineWave.wav")
+path = SystemPath("C:/Users/leozin/Test_SineWave.wav")
 bit_depth = EBitDepth.FLOAT_32
 sample_rate = ESampleRate.SR_192000
 channel_config = ESpeakerBitMask.SEVEN_ONE_FOUR
