@@ -73,7 +73,7 @@ for wwise_object_info in ak.wwise.core.object.get(waql_query):
 ak.disconnect()
 ```
 
-Now, here is another example where a Wwise Event called "Begin_Ambience` is forced to stop all of its playback.
+Now, here is another example where a Wwise Event called "Begin_Ambience` currently playing from Wwise’s transport is forced to stop all of its playback.
 
 ```python
 from pywwise import new_waapi_connection, Name, EActionOnEventType, EFadeCurve
@@ -83,7 +83,7 @@ ak: WwiseConnection = new_waapi_connection()
 # For the purposes of learning, let's break the arguments down
 event = Name("Begin_Ambience")  # `Name` is a `str`-like type with some added behind-the-scenes features
 action = EActionOnEventType.STOP  # We want to force the event to stop.
-obj = GameObjectID  # `GameObjectID` is an `int`-like type with added features behind the scenes!
+obj = GameObjectID.get_transport()  # `GameObjectID` is an `int`-like type with added features behind the scenes!
 fade = EFadeCurve.LOG1  # The default fade would be `LINEAR`, but let's override it.
 
 has_succeeeded = ak.soundengine.execute_action_on_event(event, action, obj, fade)  # `True` if the event stopped.
