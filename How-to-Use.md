@@ -158,9 +158,9 @@ It is important to keep in mind that **if something about this object changes in
 
 ## Queried Data
 
-Assuming you have a `WwiseObjectInfo` object, it is quite easy to convert it to a `WwiseObject`. You can use `pywwise.new_object_connection`, which is essentially a **factory function for `WwiseObject` instances**. This function will **automatically detect the type of object you are passing to it**, and will use a matching `WwiseObject` **subclass** for the new instance. Example: if the provided `WwiseObjectInfo` has `EObjectType.SOUND` for its `type` value, a `WwiseObject` of type `Sound` will be created.
+Assuming you have a `WwiseObjectInfo` object, it is quite easy to convert it to a `WwiseObject`. Just construct any `WwiseObject` type (e.g. `Sound`) by passing a `WwiseObjectInfo` (or just the `GUID` of the object) and an active `WwiseConnection`. This might seem pointless at first, but the magic is what comes next: **PyWwise offers getters and setters for all `WwiseObject` subclasses**. The data is **queried** instead of **cached**, ensuring that a `WwiseObject` instance is always in sync with Wwise. 
 
-This might seem pointless at first, but the magic is what comes next: **PyWwise offers getters and setters for all `WwiseObject` subclasses**. The data is **queried** instead of **cached**, ensuring that a `WwiseObject` instance is always in sync with Wwise. Here is example involving updating 3D positioning information on a `Sound` object:
+Here is example involving updating 3D positioning information on a `Sound` object:
 
 ```python
 from pywwise import new_waapi_connection, new_object_connection
@@ -173,9 +173,8 @@ amb_info = ak.wwise.core.object.get(waql_query)
 if not amb_info:  # Empty!
     print("ERROR: Sound object not found.")
 
-# You will need both both the `WwiseObjectInfo` and the `WwiseConnection` to instantiate a `WwiseObject!
-amb_info = amb_info[0]  # Convert from tuple[WwiseObjectInfo] to just `WwiseObjectInfo`.
-amb_obj: Sound = new_object_connection(amb_info, ak)  # You MUST explicitly specify the type for IntelliSense to work.
+amb_info = amb_info[0]  # Convert from tuple[WwiseObjectInfo] to just `WwiseObjectInfo`. Only 1 match.
+amb_obj = Sound(amb_info, ak)  # You will need both both the `WwiseObjectInfo` and the `WwiseConnection`!
 
 print(f"LOG: 3D positioning is currently set to {amb_info.position_3d}")  # `E3DPosition.EMITTER`, by default.
 
