@@ -173,8 +173,9 @@ amb_info = ak.wwise.core.object.get(waql_query)
 if not amb_info:  # Empty!
     print("ERROR: Sound object not found.")
 
+# You will need both both the `WwiseObjectInfo` and the `WwiseConnection` to instantiate a `WwiseObject!
 amb_info = amb_info[0]  # Convert from tuple[WwiseObjectInfo] to just `WwiseObjectInfo`.
-amb_obj = new_object_connection(amb_info, ak)  # It needs both the `WwiseObjectInfo` and the `WwiseConnection`!
+amb_obj: Sound = new_object_connection(amb_info, ak)  # You MUST explicitly specify the type for IntelliSense to work.
 
 print(f"LOG: 3D positioning is currently set to {amb_info.position_3d}")  # `E3DPosition.EMITTER`, by default.
 
@@ -186,4 +187,6 @@ print(f"LOG: 3D positioning is now set to {amb_info.position_3d}")  # Now `E3DPo
 ak.disconnect()
 ```
 
-Remember: if you call `ak.disconnect`, your `WwiseObject` instances will NOT be able to get or set any data.
+A few key notes to keep in mind:
+- You MUST use the `my_var: MyType` syntax when storing the return value of `new_object_connection`, or IntelliSense/auto-completion will NOT work in your IDE!
+- If you call `ak.disconnect`, your `WwiseObject` instances will NOT be able to get or set any data. The `WwiseObject` instance will still exist, but it will be virtually useless.
