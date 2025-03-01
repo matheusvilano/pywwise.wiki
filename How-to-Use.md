@@ -186,6 +186,4 @@ print(f"LOG: 3D positioning is now set to {amb_info.position_3d}")  # Now `E3DPo
 ak.disconnect()
 ```
 
-A few key notes to keep in mind:
-- You MUST use the `my_var: MyType` syntax when storing the return value of `new_object_connection`, or IntelliSense/auto-completion will NOT work in your IDE!
-- If you call `ak.disconnect`, your `WwiseObject` instances will NOT be able to get or set any data. The `WwiseObject` instance will still exist, but it will be virtually useless.
+It is important to keep in mind that if you call `ak.disconnect`, your `WwiseObject` instances will NOT be able to get or set any data from then on. The `WwiseObject` instance will still exist, but it will be virtually useless.
