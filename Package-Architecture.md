@@ -1,5 +1,5 @@
 # Overall Structure
-Inside the root `pywwise` package, you will find essential modules (used across the entire project) and subpackages. The most important subpackage is `ak`, which aims to mirror the [WAAPI](https://www.audiokinetic.com/en/library/2023.1.4_8496/?source=SDK&id=waapi_index.html) namespaces
+Inside the root `pywwise` package, you will find essential modules (used across the entire project) and subpackages. The most important subpackage is `ak`, which aims to mirror the [WAAPI](https://www.audiokinetic.com/en/library/2023.1.4_8496/?source=SDK&id=waapi_index.html) namespaces.
 
 # The Framework
 The `__init__` module in the `pywwise` package provides factory functions (e.g. for initializing connections) and debug/utility functions (e.g. for logging messages). Additionally, **it imports all outward-facing types, functions, etc**, so PyWwise users can easily import from PyWwise modules without deep nested paths. Examples:
